@@ -8,14 +8,16 @@ A starting point for read-only MCP servers that run on Railway and connect to Cl
 - **Checks on every pull request:** lint with security rules, strict type checks, tests with a coverage
   minimum, Semgrep, a secret scan of the full history, and a dependency vulnerability audit.
 - **`CLAUDE.md`:** the standards any AI assistant working in the repo must follow.
+- **Publishing kit:** a checklist ([`PUBLISHING.md`](PUBLISHING.md)), a listing to fill in
+  ([`TEMPLATE.md`](TEMPLATE.md)) and a branch ruleset to import.
 
 ## Start a new server from this template
 
 1. On GitHub: **Use this template -> Create a new repository**.
 2. Follow "Adapting this template" in [`CLAUDE.md`](CLAUDE.md), or ask Claude to.
 3. In the new repo's settings:
-   - **Rules -> Rulesets:** add a rule for `main` that requires pull requests and the status checks
-     `Lint, types and tests`, `Semgrep` and `Leaked secrets`.
+   - **Rules -> Rulesets -> New ruleset -> Import a ruleset:** choose `.github/ruleset-main.json`. It blocks
+     direct pushes to `main` and requires pull requests that pass all four CI checks.
    - **Advanced Security:** turn on Dependabot alerts and Dependabot security updates.
    - For a public repo, also turn on CodeQL (default setup), secret scanning and push protection. They're
      free for public repos.
@@ -57,6 +59,10 @@ deploy.
 - Each client can hold at most two sign-ins in progress, so flooding from one client can't push yours out.
 - No access log is written, because request paths carry one-time codes.
 - Anyone with access to your Railway project can read your variables and the volume.
+
+## Publish it
+
+To offer your server to others as a Railway template, follow [`PUBLISHING.md`](PUBLISHING.md).
 
 ## Development
 
