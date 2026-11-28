@@ -92,5 +92,13 @@ of them changed and why. CI flags them on every pull request so the owner review
 3. Replace the example tools in `server.py`. Keep `server_status`; it's how the owner checks a deploy.
 4. Replace the fake responses in `tests/conftest.py` with realistic, made-up ones, and update the tests.
 5. If the service needs its own sign-in (OAuth with the provider), add it as a step after the setup-code
-   check in `auth.py`, never instead of it, and add tests for every failure path.
-6. Update the README: what the server does, its tools and its variables.
+   check in `auth.py`, never instead of it, and add tests for every failure path. Bind the server to the
+   first account that signs in, change owner only when the user explicitly asks, end old connections when it
+   changes, and save a rotated refresh token before using it. A redirect from the connect page to the
+   provider must be allowed by the page's `form-action` policy.
+6. Rewrite the README for the person deploying: what the server does, its tools, variables, cost, where
+   their data goes and troubleshooting.
+7. Pin every runtime package you add to an exact version in `requirements.txt`, including what it depends on.
+8. If it will be published, fill in `TEMPLATE.md` and follow `PUBLISHING.md`.
+9. Don't call a server finished until it has been deployed, connected from Claude through a real browser and
+   has answered a question with real data. Say which of these is still untested.
