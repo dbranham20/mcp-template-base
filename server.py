@@ -26,6 +26,7 @@ import auth
 import client as api
 import config as settings
 import fmt
+import limits
 import oauth
 import storage
 
@@ -94,9 +95,12 @@ def create_app(config: settings.Config | None = None, http: Any = None) -> Starl
     if problems:
         # Without a domain and setup secret nobody can sign in, so the MCP endpoint is not served at all.
         log.warning("MCP endpoint disabled: %s", "; ".join(problems))
-        return Starlette(routes=[Route("/health", health)])
-    provider = oauth.Provider(config.domain, storage.data_dir(), config.setup_secret)
-    return build_mcp(config, api.ApiClient(config, http=http), provider).streamable_http_app()
+        app = Starlette(routes=[Route("/health", health)])
+    else:
+        provider = oauth.Provider(config.domain, storage.data_dir(), config.setup_secret)
+        app = build_mcp(config, api.ApiClient(config, http=http), provider).streamable_http_app()
+    app.add_middleware(limits.BodyLimit)
+    return app
 
 
 if __name__ == "__main__":
