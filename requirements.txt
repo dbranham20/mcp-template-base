@@ -1,6 +1,6 @@
 # What the server needs at runtime. Add your service's libraries here.
 anyio>=4
-mcp>=1.10,<2
+mcp>=2.3.0,<3
 requests>=2.31
 starlette>=0.37
 uvicorn>=0.29
