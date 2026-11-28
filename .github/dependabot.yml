@@ -5,6 +5,9 @@ version: 2
 updates:
   - package-ecosystem: pip
     directory: /
+    # Runtime packages use ranges: only propose a change when a new release falls outside the range.
+    # Exact pins (requirements-dev.txt, requirements-scan.txt) are still updated.
+    versioning-strategy: increase-if-necessary
     schedule:
       interval: weekly
     cooldown:
