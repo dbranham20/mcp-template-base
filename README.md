@@ -54,7 +54,7 @@ deploy.
 - Requests addressed to any other host name are rejected.
 - Request bodies over 64 KB are refused before they're read, except on `/mcp`, which has the MCP library's
   own 4 MB limit.
-- Each client can hold at most two sign-ins in progress, so a stranger can't push yours out by flooding.
+- Each client can hold at most two sign-ins in progress, so flooding from one client can't push yours out.
 - No access log is written, because request paths carry one-time codes.
 - Anyone with access to your Railway project can read your variables and the volume.
 
