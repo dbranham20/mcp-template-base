@@ -1,0 +1,16 @@
+# Weekly update PRs for Python packages and GitHub Actions. CI runs on each one before you merge it.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      dev-tools:
+        patterns: ["mypy", "pip-audit", "pytest*", "ruff", "httpx2", "types-*", "semgrep"]
+    open-pull-requests-limit: 5
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
